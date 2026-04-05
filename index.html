@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>M.Faqih Al Jumhuri | Web & Mobile Developer</title>
+  <meta name="description" content="Portfolio of M.Faqih Al Jumhuri — Web Developer & Mobile Developer. Building digital solutions with React, Next.js, Flutter, and more." />
+  <meta name="author" content="M.Faqih Al Jumhuri" />
+  <meta name="keywords" content="web developer, mobile developer, react, flutter, next.js, portfolio, faqih" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="M.Faqih Al Jumhuri | Portfolio" />
+  <meta property="og:description" content="Web Developer & Mobile Developer — Building digital solutions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/foto.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/foto.png" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+
+  <!-- Vercel Analytics: hanya load kalau bukan localhost -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    if (!['localhost', '127.0.0.1'].includes(location.hostname)) {
+      const s = document.createElement('script');
+      s.defer = true;
+      s.src = '/_vercel/insights/script.js';
+      document.head.appendChild(s);
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --accent:       #4f46e5;
+      --accent-hover: #4338ca;
+      --bg:           #fafafa;
+      --fg:           #18181b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      cursor: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.loading-active { overflow: hidden; }
+
+    /* ── Custom Cursor ──────────────────────────────────── */
+    #cursor-dot,
+    #cursor-ring {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+
+    #cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--fg);
+    }
+
+    #cursor-ring {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--fg);
+      transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, opacity 0.3s;
+    }
+
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring {
+      width: 48px;
+      height: 48px;
+      border-color: var(--accent);
+    }
+
+    /* ── Preloader ──────────────────────────────────────── */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: #09090b;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #preloader.preloader-hidden {
+      transform: translateY(-100%);
+      transition: transform 1.1s cubic-bezier(0.85, 0, 0.15, 1);
+      pointer-events: none;
+    }
+
+    /* ── Navigation ─────────────────────────────────────── */
+    .navigasi {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      padding: 0.5rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #52525b;
+      border-radius: 1.5rem;
+      transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      text-decoration: none;
+      cursor: none;
+    }
+
+    .nav-item:hover { color: #000; background: rgba(255, 255, 255, 0.85); }
+
+    .nav-item.active {
+      color: #fff;
+      background: #18181b;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-item.active svg { transform: scale(1.1); }
+
+    /* ── Home char bg ────────────────────────────────────── */
+    .char-inset {
+      display: inline-block;
+      background-color: #f4f4f5;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(5px 5px 5px rgba(220, 217, 217, 0.8));
+    }
+
+    /* ── Mobile Menu ────────────────────────────────────── */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(9, 9, 11, 0.97);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      backdrop-filter: blur(12px);
+    }
+
+    #mobile-menu.open { display: flex; }
+
+    .mobile-nav-item {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #52525b;
+      text-decoration: none;
+      letter-spacing: -0.04em;
+      font-style: italic;
+      transition: color 0.3s ease;
+      cursor: none;
+    }
+
+    .mobile-nav-item:hover { color: #fff; }
+
+    /* ── Toast ───────────────────────────────────────────── */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9000;
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      transform: translateY(120%);
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      pointer-events: none;
+    }
+
+    #toast.show    { transform: translateY(0); }
+    #toast.success { background: #18181b; color: #fff; }
+    #toast.error   { background: #ef4444; color: #fff; }
+  </style>
+</head>
+
+<body class="bg-[#fafafa] text-zinc-900 selection:bg-indigo-100 loading-active">
+
+  <!-- ── CUSTOM CURSOR ──────────────────────────────────── -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ── PRELOADER ─────────────────────────────────────── -->
+  <div id="preloader">
+    <div class="relative overflow-hidden mb-4">
+      <span id="progress-number" class="text-7xl md:text-9xl font-black text-white leading-none tracking-tighter">00</span>
+    </div>
+    <div class="w-48 h-[2px] bg-zinc-800 relative overflow-hidden rounded-full">
+      <div id="progress-bar" class="absolute inset-y-0 left-0 bg-indigo-500 w-0 transition-all duration-300 ease-out rounded-full"></div>
+    </div>
+    <p class="mt-6 text-[10px] font-black uppercase tracking-[0.4em] text-zinc-600">Loading Portfolio</p>
+    <div class="absolute inset-0 -z-10 opacity-[0.03] flex items-center justify-center select-none pointer-events-none">
+      <span class="text-[12vw] font-black text-white leading-none tracking-tighter italic">I'm Cornad</span>
+    </div>
+  </div>
+
+  <!-- ── MOBILE MENU ────────────────────────────────────── -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <button id="mobile-close" class="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors cursor-none" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="#home"     class="mobile-nav-item" data-mobile-link>Home</a>
+    <a href="#about"    class="mobile-nav-item" data-mobile-link>About</a>
+    <a href="#projects" class="mobile-nav-item" data-mobile-link>Projects</a>
+    <a href="#contact"  class="mobile-nav-item" data-mobile-link>Contact</a>
+    <div class="h-[1px] w-24 bg-zinc-800 my-2"></div>
+    <span class="text-[9px] font-black uppercase tracking-[0.4em] text-zinc-700">M.Faqih Al Jumhuri</span>
+  </div>
+
+  <!-- ── TOAST ─────────────────────────────────────────── -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ── PAGE CONTENT ──────────────────────────────────── -->
+  <div id="header-container"></div>
+  <main>
+    <div id="home-container"></div>
+    <div id="about-container"></div>
+    <div id="skills-container"></div>
+    <div id="projects-container"></div>
+    <div id="contact-container"></div>
+    <div id="footer-container"></div>
+  </main>
+
+  <!-- TIDAK ADA <script src="js/script.js"> — sudah dihapus -->
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ── CUSTOM CURSOR ─────────────────────────────────── */
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px';
+      dot.style.top  = my + 'px';
+    });
+
+    (function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+
+    document.addEventListener('mouseleave', () => {
+      dot.style.opacity  = '0';
+      ring.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', () => {
+      dot.style.opacity  = '1';
+      ring.style.opacity = '1';
+    });
+
+
+    /* ── PRELOADER ─────────────────────────────────────── */
+    const progressBar    = document.getElementById('progress-bar');
+    const progressNumber = document.getElementById('progress-number');
+    const preloader      = document.getElementById('preloader');
+    let progress = 0;
+
+    const tick = setInterval(() => {
+      progress += Math.floor(Math.random() * 12) + 4;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(tick);
+        setTimeout(() => {
+          preloader.classList.add('preloader-hidden');
+          document.body.classList.remove('loading-active');
+          setTimeout(() => preloader.style.display = 'none', 1100);
+        }, 300);
+      }
+      progressBar.style.width  = progress + '%';
+      progressNumber.innerText = progress.toString().padStart(2, '0');
+    }, 140);
+
+
+    /* ── LOAD SECTIONS ─────────────────────────────────── */
+    const sectionMap = [
+      { id: 'header-container',   file: 'sections/header.html'   },
+      { id: 'home-container',     file: 'sections/home.html'     },
+      { id: 'about-container',    file: 'sections/about.html'    },
+      { id: 'skills-container',   file: 'sections/skills.html'   },
+      { id: 'projects-container', file: 'sections/projects.html' },
+      { id: 'contact-container',  file: 'sections/contact.html'  },
+      { id: 'footer-container',   file: 'sections/footer.html'   },
+    ];
+
+    async function loadSection({ id, file }) {
+      try {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error(`HTTP ${res.status} — ${file}`);
+        const html = await res.text();
+        const el   = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      } catch (err) {
+        console.warn('[portfolio] Gagal load:', err.message);
+      }
+    }
+
+    /*
+      Setelah semua section selesai di-load, jalankan fitur global.
+      PENTING: Scroll reveal TIDAK dijalankan dari sini karena
+      setiap section sudah punya IntersectionObserver sendiri
+      (about-reveal, home animations, dll). Menggabungkan keduanya
+      menyebabkan elemen tertimpa dan tidak muncul.
+    */
+    Promise.all(sectionMap.map(loadSection)).then(() => {
+      initSmoothScroll();
+      initNavHighlight();
+      initHamburger();
+      initMobileMenu();
+      initContactForm();
+    });
+
+
+    /* ── SMOOTH SCROLL ─────────────────────────────────── */
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+
+    /* ── NAV ACTIVE HIGHLIGHT ──────────────────────────── */
+    function initNavHighlight() {
+      const sections = document.querySelectorAll('section[id]');
+      const navItems = document.querySelectorAll('.nav-item');
+
+      const onScroll = () => {
+        let current = '';
+        sections.forEach(section => {
+          if (window.scrollY >= section.offsetTop - 220) {
+            current = section.id;
+          }
+        });
+        navItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === `#${current}`);
+        });
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+
+    /* ── HAMBURGER ─────────────────────────────────────── */
+    function initHamburger() {
+      const btn = document.getElementById('hamburger-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          document.getElementById('mobile-menu').classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+    }
+
+
+    /* ── MOBILE MENU ───────────────────────────────────── */
+    function initMobileMenu() {
+      const menu  = document.getElementById('mobile-menu');
+      const close = document.getElementById('mobile-close');
+
+      function closeMenu() {
+        menu.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      close.addEventListener('click', closeMenu);
+
+      document.querySelectorAll('[data-mobile-link]').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      menu.addEventListener('click', e => {
+        if (e.target === menu) closeMenu();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
+      });
+    }
+
+
+    /* ── TOAST (global, bisa dipanggil dari section lain) ── */
+    window.showToast = function (message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `show ${type}`;
+      setTimeout(() => { toast.className = type; }, 4000);
+    };
+
+
+    /* ── CONTACT FORM ──────────────────────────────────── */
+    function initContactForm() {
+      const form = document.querySelector('form[name="M.Faqih Al Jumhuri"]');
+      if (!form) return;
+
+      const btn     = document.getElementById('submit-btn');
+      const btnText = document.getElementById('btn-text');
+      const spinner = document.getElementById('btn-spinner');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        btn.disabled        = true;
+        spinner.classList.remove('hidden');
+        btnText.textContent = 'Sending...';
+
+        try {
+          /* Daftar di https://formspree.io lalu ganti YOUR_FORM_ID */
+          const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(form),
+          });
+
+          if (!res.ok) throw new Error('Server error');
+
+          window.showToast('✓ Pesan terkirim! Akan saya balas segera.', 'success');
+          form.reset();
+
+        } catch (err) {
+          console.error(err);
+          window.showToast('✗ Gagal mengirim. Hubungi via WhatsApp.', 'error');
+        } finally {
+          btn.disabled        = false;
+          spinner.classList.add('hidden');
+          btnText.textContent = 'Send Message';
+        }
+      });
+    }
+
+  })();
+  </script>
+
+</body>
+</html>

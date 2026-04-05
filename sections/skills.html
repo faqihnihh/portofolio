@@ -1,0 +1,277 @@
+<style>
+  /* ── Skills Section ──────────────────────────────────── */
+  #skills { position: relative; }
+
+  /* ── Skill Card ──────────────────────────────────────── */
+  .skill-card {
+    position: relative;
+    padding: 2rem 1.5rem;
+    background: rgba(24,24,27,0.5);
+    border: 1px solid #27272a;
+    border-radius: 18px;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1),
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+    cursor: default;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, var(--glow-color, #4f46e5), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 18px;
+  }
+
+  .skill-card:hover { transform: translateY(-8px); }
+  .skill-card:hover::before { opacity: 0.08; }
+
+  .skill-card img {
+    width: 40px;
+    height: 40px;
+    filter: invert(1);
+    opacity: 0.35;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .skill-card:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  .skill-label {
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #52525b;
+    transition: color 0.4s ease;
+    text-align: center;
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .skill-card:hover .skill-label { color: #e4e4e7; }
+
+  /* Glow blob per card */
+  .skill-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .skill-card:hover .skill-glow { opacity: 0.15; }
+
+  /* ── Reveal ──────────────────────────────────────────── */
+  .skills-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .skills-reveal.hidden-init {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .skills-reveal.hidden-init.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Marquee ticker di bawah ─────────────────────────── */
+  .marquee-wrap {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 2.5rem;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #3f3f46;
+  }
+
+  .marquee-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #4f46e5;
+    flex-shrink: 0;
+  }
+</style>
+
+<section id="skills" class="py-28 bg-zinc-950 relative overflow-hidden">
+
+  <!-- dot grid background -->
+  <div class="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] opacity-40 pointer-events-none"></div>
+
+  <!-- top glow accent -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent"></div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+
+    <!-- ── Header ── -->
+    <div class="skills-reveal text-center mb-20">
+      <div class="inline-flex items-center gap-3 mb-5">
+        <div class="h-[1px] w-8 bg-indigo-500/50"></div>
+        <span class="text-[10px] font-black tracking-[0.4em] text-indigo-500 uppercase italic">Stack</span>
+        <div class="h-[1px] w-8 bg-indigo-500/50"></div>
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black tracking-tighter text-white uppercase italic mb-3">
+        Technical Skills
+      </h2>
+      <p class="text-zinc-500 text-sm font-medium">Tools & frameworks I build with daily.</p>
+    </div>
+
+    <!-- ── Grid Cards ── -->
+    <div class="flex flex-wrap justify-center gap-4 md:gap-5">
+
+      <!-- React -->
+      <div class="skill-card skills-reveal" style="--glow-color:#61dafb" data-delay="0">
+        <div class="skill-glow" style="background:#61dafb"></div>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/react.svg" alt="React" />
+        <div class="skill-label">React</div>
+      </div>
+
+      <!-- Next.js -->
+      <div class="skill-card skills-reveal" style="--glow-color:#ffffff" data-delay="60">
+        <div class="skill-glow" style="background:#ffffff"></div>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/nextdotjs.svg" alt="Next.js" />
+        <div class="skill-label">Next.js</div>
+      </div>
+
+      <!-- Flutter -->
+      <div class="skill-card skills-reveal" style="--glow-color:#54c5f8" data-delay="120">
+        <div class="skill-glow" style="background:#54c5f8"></div>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/flutter.svg" alt="Flutter" />
+        <div class="skill-label">Flutter</div>
+      </div>
+
+      <!-- Kotlin -->
+      <div class="skill-card skills-reveal" style="--glow-color:#7f52ff" data-delay="180">
+        <div class="skill-glow" style="background:#7f52ff"></div>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/kotlin.svg" alt="Kotlin" />
+        <div class="skill-label">Kotlin</div>
+      </div>
+
+      <!-- Tailwind -->
+      <div class="skill-card skills-reveal" style="--glow-color:#38bdf8" data-delay="240">
+        <div class="skill-glow" style="background:#38bdf8"></div>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tailwindcss.svg" alt="Tailwind CSS" />
+        <div class="skill-label">Tailwind</div>
+      </div>
+
+      <!-- JavaScript -->
+      <div class="skill-card skills-reveal" style="--glow-color:#f7df1e" data-delay="300">
+        <div class="skill-glow" style="background:#f7df1e"></div>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/javascript.svg" alt="JavaScript" />
+        <div class="skill-label">JavaScript</div>
+      </div>
+
+      <!-- TypeScript -->
+      <div class="skill-card skills-reveal" style="--glow-color:#3178c6" data-delay="360">
+        <div class="skill-glow" style="background:#3178c6"></div>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/typescript.svg" alt="TypeScript" />
+        <div class="skill-label">TypeScript</div>
+      </div>
+
+      <!-- Laravel (ganti Node.js) -->
+      <div class="skill-card skills-reveal" style="--glow-color:#ff2d20" data-delay="420">
+        <div class="skill-glow" style="background:#ff2d20"></div>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/laravel.svg" alt="Laravel" />
+        <div class="skill-label">Laravel</div>
+      </div>
+
+    </div>
+
+    <!-- ── Marquee ticker ── -->
+    <div class="skills-reveal mt-20" data-delay="200">
+      <div class="marquee-wrap py-6 border-t border-b border-zinc-800/60">
+        <div class="marquee-track">
+          <!-- duplikasi 2x agar loop seamless -->
+          <span class="marquee-item"><span class="marquee-dot"></span>React</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Next.js</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Flutter</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Kotlin</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Tailwind CSS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>JavaScript</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>TypeScript</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Laravel</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>React Native</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Firebase</span>
+          <!-- duplikat -->
+          <span class="marquee-item"><span class="marquee-dot"></span>React</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Next.js</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Flutter</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Kotlin</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Tailwind CSS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>JavaScript</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>TypeScript</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Laravel</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>React Native</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Firebase</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+requestAnimationFrame(function () {
+  requestAnimationFrame(function () {
+    var items = document.querySelectorAll('#skills .skills-reveal');
+    if (!items.length) return;
+
+    items.forEach(function (el) {
+      var delay = el.getAttribute('data-delay') || '0';
+      el.style.transitionDelay = delay + 'ms';
+      el.classList.add('hidden-init');
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    items.forEach(function (el) { observer.observe(el); });
+  });
+});
+</script>
